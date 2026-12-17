@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dumpster Fire</title>
+<style>
+    /* --- ODDWARE 32-BIT CORE STYLES --- */
+    :root {
+        --win-bg: #c0c0c0;
+        --win-dark: #808080;
+        --win-darker: #404040;
+        --win-black: #000000;
+        --win-light: #dfdfdf;
+        --win-white: #ffffff;
+        --win-blue: #000080;
+        --win-blue-light: #1084d0;
+        --font-main: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Geneva, sans-serif;
+    }
+
+    body, * {
+        -webkit-font-smoothing: none;
+        -moz-osx-font-smoothing: unset;
+        font-smooth: never;
+        text-rendering: optimizeSpeed;
+    }
+
+    body {
+        background: #008080; 
+        font-family: var(--font-main);
+        font-size: 11px;
+        color: var(--win-black);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .window98 {
+        background: var(--win-bg);
+        border-top: 2px solid var(--win-white);
+        border-left: 2px solid var(--win-white);
+        border-bottom: 2px solid var(--win-black);
+        border-right: 2px solid var(--win-black);
+        box-shadow: inset 1px 1px 0px var(--win-light), inset -1px -1px 0px var(--win-dark);
+        padding: 3px;
+        width: 640px;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .window98.shake {
+        animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes shake {
+        10%, 90% { transform: translate3d(-1px, 0, 0); }
+        20%, 80% { transform: translate3d(2px, 0, 0); }
+        30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+        40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+
+    .title-bar98 {
+        background: linear-gradient(90deg, var(--win-blue), var(--win-blue-light));
+        color: var(--win-white);
+        padding: 3px 4px;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+        margin-bottom: 2px;
+    }
+
+    .title-bar-text { display: flex; align-items: center; gap: 4px; letter-spacing: 0.5px; }
+    .title-bar-controls { display: flex; gap: 2px; }
+
+    .title-btn {
+        width: 16px; height: 14px; background: var(--win-bg);
+        border-top: 1px solid var(--win-white); border-left: 1px solid var(--win-white);
+        border-bottom: 1px solid var(--win-darker); border-right: 1px solid var(--win-darker);
+        box-shadow: inset 1px 1px 0px var(--win-light), inset -1px -1px 0px var(--win-dark);
+        display: flex; justify-content: center; align-items: center;
+        font-size: 9px; font-weight: bold; color: var(--win-black); cursor: pointer; line-height: 1;
+    }
+    .title-btn:active {
+        border-top: 1px solid var(--win-darker); border-left: 1px solid var(--win-darker);
+        border-bottom: 1px solid var(--win-white); border-right: 1px solid var(--win-white);
+        box-shadow: inset 1px 1px 0px var(--win-dark);
+    }
+
+    .menu-bar98 {
+        display: flex; padding: 2px 0; margin-bottom: 4px; border-bottom: 1px solid var(--win-dark); position: relative; z-index: 100;
+    }
+    .menu-item { padding: 2px 8px; cursor: default; text-decoration: none; color: var(--win-black); display: block; }
+    .menu-item:hover { background: var(--win-blue); color: var(--win-white); }
+
+    .dropdown { position: relative; }
+    .dropdown-content {
+        display: none; position: absolute; top: 100%; left: 0;
+        background: var(--win-bg);
+        border-top: 2px solid var(--win-white); border-left: 2px solid var(--win-white);
+        border-bottom: 2px solid var(--win-black); border-right: 2px solid var(--win-black);
+        box-shadow: inset 1px 1px 0px var(--win-light), inset -1px -1px 0px var(--win-dark);
+        min-width: 220px; z-index: 100; padding: 2px; max-height: 200px; overflow-y: auto;
+    }
+    .dropdown.active .dropdown-content { display: block; }
+    .dropdown-item { padding: 2px 20px; white-space: nowrap; cursor: default; overflow: hidden; text-overflow: ellipsis; }
+    .dropdown-item:hover { background: var(--win-blue); color: var(--win-white); }
+    .dropdown-divider { height: 1px; background: var(--win-dark); border-bottom: 1px solid var(--win-white); margin: 2px 0; }
+
+    .window-body { padding: 4px; display: flex; flex-direction: column; gap: 6px; }
+
+    .toolbar98 {
+        display: flex; gap: 6px; padding: 4px;
+        border-top: 1px solid var(--win-white); border-left: 1px solid var(--win-white);
+        border-bottom: 1px solid var(--win-dark); border-right: 1px solid var(--win-dark);
+        box-shadow: inset 1px 1px 0px var(--win-light), inset -1px -1px 0px var(--win-dark);
+    }
+
+    .btn98 {
+        background: var(--win-bg);
+        border-top: 2px solid var(--win-white); border-left: 2px solid var(--win-white);
+        border-bottom: 2px solid var(--win-darker); border-right: 2px solid var(--win-darker);
+        box-shadow: inset 1px 1px 0px var(--win-light), inset -1px -1px 0px var(--win-dark);
+        padding: 3px 12px; font-family: var(--font-main); font-size: 11px; outline: none;
+        cursor: pointer; color: var(--win-black); min-width: 75px;
+    }
+    .btn98:active {
+        border-top: 2px solid var(--win-darker); border-left: 2px solid var(--win-darker);
+        border-bottom: 2px solid var(--win-white); border-right: 2px solid var(--win-white);
+        box-shadow: inset 1px 1px 0px var(--win-dark), inset -1px -1px 0px var(--win-light);
+        padding: 4px 11px 2px 13px;
+    }
+    .btn98:focus { outline: 1px dotted var(--win-black); outline-offset: -4px; }
+    .btn98.danger { color: #800000; font-weight: bold; }
+
+    .main-content { display: flex; gap: 8px; height: 320px; }
+
+    .drop-zone {
+        flex: 1; background: var(--win-white);
+        border-top: 2px solid var(--win-dark); border-left: 2px solid var(--win-dark);
+        border-bottom: 2px solid var(--win-white); border-right: 2px solid var(--win-white);
+        box-shadow: inset 1px 1px 0px var(--win-darker), inset -1px -1px 0px var(--win-light);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        position: relative; overflow: hidden; transition: background 0.1s;
+    }
+    .drop-zone.drag-over { background: #e0e0ff; }
+    .drop-zone-text { margin-top: 12px; color: var(--win-dark); text-align: center; pointer-events: none; font-size: 11px; }
+    .drop-zone-text b { color: var(--win-black); }
+
+    .dumpster-container {
+        position: relative; width: 96px; height: 96px;
+        display: flex; align-items: center; justify-content: center; image-rendering: pixelated;
+    }
+    .dumpster-svg { width: 96px; height: 96px; shape-rendering: crispEdges; }
+
+    /* Canvas pushed down to cover wheels */
+    #fireCanvas {
+        position: absolute;
+        bottom: -12px; 
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 144px;
+        image-rendering: pixelated;
+        background: transparent;
+        pointer-events: none;
+        display: none;
+        z-index: 20;
+    }
+
+    .list-container {
+        width: 280px; display: flex; flex-direction: column; background: var(--win-white);
+        border-top: 2px solid var(--win-dark); border-left: 2px solid var(--win-dark);
+        border-bottom: 2px solid var(--win-white); border-right: 2px solid var(--win-white);
+        box-shadow: inset 1px 1px 0px var(--win-darker), inset -1px -1px 0px var(--win-light);
+    }
+
+    .list-header { display: flex; background: var(--win-bg); border-bottom: 1px solid var(--win-dark); }
+    .list-col {
+        padding: 2px 6px;
+        border-top: 1px solid var(--win-white); border-left: 1px solid var(--win-white);
+        border-bottom: 1px solid var(--win-darker); border-right: 1px solid var(--win-darker);
+        box-shadow: inset 1px 1px 0px var(--win-light), inset -1px -1px 0px var(--win-dark);
+        font-weight: normal; user-select: none; overflow: hidden; white-space: nowrap;
+    }
+    .col-name { flex: 2; } .col-size { flex: 1; text-align: right; } .col-status { flex: 1.5; }
+
+    .list-body { flex: 1; overflow-y: auto; font-family: var(--font-main); font-size: 11px; }
+    .list-body::-webkit-scrollbar { width: 16px; }
+    .list-body::-webkit-scrollbar-track { background: #dfdfdf; border-left: 1px solid var(--win-dark); }
+    .list-body::-webkit-scrollbar-thumb { 
+        background: var(--win-bg); border-top: 1px solid var(--win-white); border-left: 1px solid var(--win-white);
+        border-bottom: 1px solid var(--win-darker); border-right: 1px solid var(--win-darker); 
+    }
+    .list-body::-webkit-scrollbar-button { 
+        height: 16px; background: var(--win-bg); border-top: 1px solid var(--win-white); border-left: 1px solid var(--win-white);
+        border-bottom: 1px solid var(--win-darker); border-right: 1px solid var(--win-darker); 
+    }
+
+    .list-row { display: flex; padding: 1px 0; border-bottom: 1px solid transparent; }
+    .list-row:hover { background: var(--win-blue); color: var(--win-white); }
+    .list-row .cell { padding: 1px 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .list-row .cell.size { text-align: right; }
+    .list-row.ash .cell { color: #808080; font-style: italic; }
+
+    .status-bar98 { display: flex; gap: 2px; margin-top: 4px; }
+    .status-panel {
+        border-top: 1px solid var(--win-dark); border-left: 1px solid var(--win-dark);
+        border-bottom: 1px solid var(--win-white); border-right: 1px solid var(--win-white);
+        box-shadow: inset 1px 1px 0px var(--win-darker); padding: 2px 6px; flex: 1; overflow: hidden; white-space: nowrap;
+    }
+    .status-panel.fixed { flex: 0 0 140px; text-align: right; }
+    #fileInput { display: none; }
+</style>
+</head>
+<body>
+
+<div class="window98" id="mainWindow">
+    <div class="title-bar98">
+        <div class="title-bar-text"><span>Dumpster Fire</span></div>
+        <div class="title-bar-controls">
+            <div class="title-btn">_</div><div class="title-btn">□</div><div class="title-btn">X</div>
+        </div>
+    </div>
+
+    <div class="menu-bar98">
+        <div class="menu-item dropdown" id="fileMenu">
+            File
+            <div class="dropdown-content" id="fileDropdown">
+                <div class="dropdown-item" style="color: #808080;">(Queue Empty)</div>
+            </div>
+        </div>
+        <a class="menu-item" href="https://oddware.carrd.co" target="_blank">Oddware</a>
+    </div>
+
+    <div class="window-body">
+        <div class="toolbar98">
+            <button class="btn98" id="btnAdd">Add Files...</button>
+            <button class="btn98" id="btnEmpty">Empty Dumpster</button>
+            <button class="btn98 danger" id="btnBurn">BURN IT ALL</button>
+            <input type="file" id="fileInput" multiple>
+        </div>
+
+        <div class="main-content">
+            <div class="drop-zone" id="dropZone">
+                <div class="dumpster-container">
+                    <svg class="dumpster-svg" viewBox="0 0 16 16">
+                        <rect x="6" y="1" width="4" height="1" fill="#404040"/>
+                        <rect x="2" y="2" width="12" height="2" fill="#808080"/>
+                        <rect x="3" y="2" width="10" height="1" fill="#A0A0A0"/>
+                        <rect x="3" y="4" width="10" height="10" fill="#2E8B57"/>
+                        <rect x="3" y="4" width="1" height="10" fill="#3CB371"/>
+                        <rect x="12" y="4" width="1" height="10" fill="#006400"/>
+                        <rect x="5" y="5" width="1" height="8" fill="#006400"/>
+                        <rect x="8" y="5" width="1" height="8" fill="#006400"/>
+                        <rect x="11" y="5" width="1" height="8" fill="#006400"/>
+                        <rect x="3" y="14" width="2" height="2" fill="#000000"/>
+                        <rect x="11" y="14" width="2" height="2" fill="#000000"/>
+                        <rect x="4" y="14" width="1" height="1" fill="#404040"/>
+                        <rect x="12" y="14" width="1" height="1" fill="#404040"/>
+                    </svg>
+                    <canvas id="fireCanvas" width="100" height="144"></canvas>
+                </div>
+                <div class="drop-zone-text">
+                    <b>Drop files here to incinerate</b><br>
+                    or click "Add Files..."
+                </div>
+            </div>
+
+            <div class="list-container">
+                <div class="list-header">
+                    <div class="list-col col-name">File Name</div>
+                    <div class="list-col col-size">Size</div>
+                    <div class="list-col col-status">Status</div>
+                </div>
+                <div class="list-body" id="fileList"></div>
+            </div>
+        </div>
+
+        <div class="status-bar98">
+            <div class="status-panel" id="statusMsg">Ready. Awaiting digital trash.</div>
+            <div class="status-panel fixed" id="statusCount">Items: 0</div>
+            <div class="status-panel fixed" id="statusSize">0 Bytes</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const dropZone = document.getElementById('dropZone');
+    const fileList = document.getElementById('fileList');
+    const fileInput = document.getElementById('fileInput');
+    const btnAdd = document.getElementById('btnAdd');
+    const btnEmpty = document.getElementById('btnEmpty');
+    const btnBurn = document.getElementById('btnBurn');
+    const statusMsg = document.getElementById('statusMsg');
+    const statusCount = document.getElementById('statusCount');
+    const statusSize = document.getElementById('statusSize');
+    const mainWindow = document.getElementById('mainWindow');
+    const fireCanvas = document.getElementById('fireCanvas');
+    const fileMenu = document.getElementById('fileMenu');
+    const fileDropdown = document.getElementById('fileDropdown');
+
+    let files = [];
+    let totalSize = 0;
+
+    function formatSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function updateStats() {
+        statusCount.textContent = `Items: ${files.length}`;
+        statusSize.textContent = formatSize(totalSize);
+        updateFileMenu();
+    }
+
+    function updateFileMenu() {
+        fileDropdown.innerHTML = '';
+        if (files.length === 0) {
+            const emptyItem = document.createElement('div');
+            emptyItem.className = 'dropdown-item';
+            emptyItem.style.color = '#808080';
+            emptyItem.textContent = '(Queue Empty)';
+            fileDropdown.appendChild(emptyItem);
+        } else {
+            files.forEach((f, index) => {
+                const item = document.createElement('div');
+                item.className = 'dropdown-item';
+                item.textContent = f.name;
+                item.title = `Click to remove ${f.name} from queue`;
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    removeFileAtIndex(index);
+                });
+                fileDropdown.appendChild(item);
+            });
+            const divider = document.createElement('div');
+            divider.className = 'dropdown-divider';
+            fileDropdown.appendChild(divider);
+            const clearItem = document.createElement('div');
+            clearItem.className = 'dropdown-item';
+            clearItem.textContent = 'Clear Queue';
+            clearItem.addEventListener('click', (e) => {
+                e.stopPropagation();
+                clearFiles('empty');
+                fileMenu.classList.remove('active');
+            });
+            fileDropdown.appendChild(clearItem);
+        }
+    }
+
+    fileMenu.addEventListener('click', (e) => { e.stopPropagation(); fileMenu.classList.toggle('active'); });
+    document.addEventListener('click', () => { fileMenu.classList.remove('active'); });
+
+    function addFiles(newFiles) {
+        for (let i = 0; i < newFiles.length; i++) {
+            const f = newFiles[i];
+            const fileObj = { name: f.name, size: f.size, status: 'Pending' };
+            files.push(fileObj);
+            totalSize += f.size;
+            renderRow(fileObj, files.length - 1);
+        }
+        updateStats();
+        statusMsg.textContent = `${newFiles.length} file(s) added to the queue.`;
+    }
+
+    function removeFileAtIndex(index) {
+        const removed = files.splice(index, 1)[0];
+        totalSize -= removed.size;
+        rebuildListUI();
+        updateStats();
+        statusMsg.textContent = `Removed ${removed.name} from queue.`;
+    }
+
+    function rebuildListUI() { fileList.innerHTML = ''; files.forEach((f, i) => renderRow(f, i)); }
+
+    function renderRow(fileObj, index) {
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        row.id = `row-${index}`;
+        row.innerHTML = `
+            <div class="cell name" title="${fileObj.name}">${fileObj.name}</div>
+            <div class="cell size">${formatSize(fileObj.size)}</div>
+            <div class="cell status">${fileObj.status}</div>
+        `;
+        fileList.appendChild(row);
+    }
+
+    function clearFiles(mode) {
+        if (files.length === 0) {
+            statusMsg.textContent = "The dumpster is already empty.";
+            return;
+        }
+        const rows = fileList.querySelectorAll('.list-row');
+        if (mode === 'burn') {
+            startFire();
+            mainWindow.classList.add('shake');
+            setTimeout(() => mainWindow.classList.remove('shake'), 500);
+            rows.forEach((row, i) => {
+                setTimeout(() => {
+                    row.classList.add('ash');
+                    row.querySelector('.status').textContent = 'ASH';
+                }, i * 50);
+            });
+            setTimeout(() => {
+                files = []; totalSize = 0; fileList.innerHTML = '';
+                updateStats();
+                statusMsg.textContent = "INCINERATION COMPLETE. Zero traces remain.";
+            }, rows.length * 50 + 5000);
+        } else {
+            files = []; totalSize = 0; fileList.innerHTML = '';
+            updateStats();
+            statusMsg.textContent = "Dumpster emptied. Files purged from memory.";
+        }
+    }
+
+    // --- RETRO BLOCK-RENDERING FIRE ENGINE (WHEELS COVERED) ---
+    function startFire() {
+        const ctx = fireCanvas.getContext('2d');
+        const width = 100;
+        const height = 144;
+        const blockSize = 4;
+        const cols = width / blockSize; // 25 columns
+        const maxRows = height / blockSize; // 36 rows
+        
+        fireCanvas.style.display = 'block';
+        
+        let colHeights = new Array(cols).fill(10);
+        let smokeBlocks = [];
+        let time = 0;
+        let phase = 'burning';
+        let frames = 0;
+        const burnFrames = 140;
+
+        // 32-bit retro fire palette
+        const palette = [
+            '#FFFF55', // 0: Light Yellow (Core)
+            '#FFAA00', // 1: Orange-Yellow
+            '#FF5500', // 2: Orange-Red
+            '#AA0000', // 3: Red
+            '#550000', // 4: Dark Red (Coal base)
+            '#555555'  // 5: Smoke Gray
+        ];
+
+        function drawBlock(x, y, colorIdx, alpha = 1.0) {
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = palette[colorIdx];
+            ctx.fillRect(x * blockSize, y * blockSize, blockSize, blockSize);
+            ctx.globalAlpha = 1.0;
+        }
+
+        function updateFire() {
+            ctx.clearRect(0, 0, width, height);
+            time++;
+
+            // Update column heights
+            for (let i = 0; i < cols; i++) {
+                let targetHeight;
+                
+                if (phase === 'burning') {
+                    // Layered sine waves for organic flickering
+                    let wave1 = Math.sin(time * 0.12 + i * 0.5) * 6;
+                    let wave2 = Math.sin(time * 0.25 + i * 0.3) * 4;
+                    let noise = (Math.random() - 0.5) * 6;
+                    targetHeight = 18 + wave1 + wave2 + noise;
+                } else {
+                    // Dying fire
+                    targetHeight = colHeights[i] * 0.92;
+                }
+
+                // Smooth interpolation
+                colHeights[i] = colHeights[i] * 0.6 + targetHeight * 0.4;
+                
+                // Clamp
+                if (colHeights[i] < 2) colHeights[i] = 2;
+                if (colHeights[i] > 26) colHeights[i] = 26;
+            }
+
+            // Draw fire columns from bottom up
+            const baseRow = maxRows - 1; // 35. Draws at 140px. Covers bottom 4px of canvas.
+            
+            for (let i = 0; i < cols; i++) {
+                let h = Math.floor(colHeights[i]);
+                
+                // Draw solid coal base (2 rows) to guarantee wheel coverage
+                drawBlock(i, baseRow, 4);
+                drawBlock(i, baseRow - 1, 4);
+
+                for (let r = 2; r < h + 2; r++) {
+                    let drawRow = baseRow - r;
+                    if (drawRow < 0) continue;
+
+                    let ratio = (r - 2) / h;
+                    let colorIdx;
+
+                    if (ratio < 0.15) colorIdx = 0;
+                    else if (ratio < 0.35) colorIdx = 1;
+                    else if (ratio < 0.55) colorIdx = 2;
+                    else if (ratio < 0.75) colorIdx = 3;
+                    else if (ratio < 0.90) colorIdx = 4;
+                    else colorIdx = 5; // Smoke tip
+
+                    // Add flicker to the top blocks
+                    if (r > h && Math.random() > 0.6) continue;
+
+                    drawBlock(i, drawRow, colorIdx);
+                }
+
+                // Spawn detached smoke blocks
+                if (phase === 'burning' && Math.random() > 0.85) {
+                    smokeBlocks.push({
+                        x: i + (Math.random() - 0.5),
+                        y: baseRow - h - 2,
+                        vy: -0.3 - Math.random() * 0.2,
+                        vx: (Math.random() - 0.5) * 0.1,
+                        life: 1.0,
+                        size: 1
+                    });
+                }
+            }
+
+            // Update and draw smoke blocks
+            for (let s = smokeBlocks.length - 1; s >= 0; s--) {
+                let block = smokeBlocks[s];
+                block.y += block.vy;
+                block.x += block.vx;
+                block.life -= 0.015;
+
+                if (block.life <= 0) {
+                    smokeBlocks.splice(s, 1);
+                    continue;
+                }
+
+                let drawX = Math.floor(block.x);
+                let drawY = Math.floor(block.y);
+                
+                if (drawX >= 0 && drawX < cols && drawY >= 0 && drawY < maxRows) {
+                    drawBlock(drawX, drawY, 5, block.life);
+                }
+            }
+
+            frames++;
+            if (frames > burnFrames + 60) {
+                ctx.clearRect(0, 0, width, height);
+                fireCanvas.style.display = 'none';
+                return;
+            }
+
+            if (frames === burnFrames) {
+                phase = 'dying';
+            }
+
+            requestAnimationFrame(updateFire);
+        }
+
+        updateFire();
+    }
+
+    btnAdd.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+        if(e.target.files.length > 0) addFiles(e.target.files);
+        fileInput.value = ''; 
+    });
+
+    btnEmpty.addEventListener('click', () => clearFiles('empty'));
+    btnBurn.addEventListener('click', () => clearFiles('burn'));
+
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, preventDefaults, false);
+        document.body.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) { e.preventDefault(); e.stopPropagation(); }
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropZone.addEventListener(eventName, () => dropZone.classList.add('drag-over'), false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, () => dropZone.classList.remove('drag-over'), false);
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        const droppedFiles = dt.files;
+        if(droppedFiles.length > 0) addFiles(droppedFiles);
+    }, false);
+
+    updateStats();
+</script>
+</body>
+</html>
